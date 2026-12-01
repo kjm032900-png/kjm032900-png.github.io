@@ -79,6 +79,41 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif
   gtag('js', new Date());
   gtag('config', 'G-VYPNVJMDF6');
 </script>
+<style>
+#offers .promos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+#offers .promo {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(17px, 2vw, 25px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(105px, 38%);
+  column-gap: 16px;
+  align-items: center;
+  background: linear-gradient(145deg, #1b2b39, var(--panel) 70%);
+}
+#offers .promo h3 { overflow-wrap: anywhere; }
+#offers .promo .pills { display:flex; flex-wrap:wrap; gap: 7px; }
+#offers .promo .pill { font-size: 13px; padding: 7px 9px; }
+#offers .promo .pill-finance { color: #ffb5b5; background: #49272f; border-color: #a7606a; font-weight: 800; }
+#offers .promo .offer-visual { grid-column: 2; grid-row: 1; margin: 0; }
+#offers .promo .offer-visual img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+#offers .promo .offer-visual figcaption { color: var(--muted); text-align: center; font-size: 11px; }
+#offers .promo p, #offers .promo > a { grid-column: 1 / -1; }
+#offers .flagship-offer { margin-top: 18px; }
+#offers .flagship-offer strong { display: block; font-size: clamp(22px, 3vw, 30px); }
+#offers .flagship-offer ul { margin: 10px 0; padding-left: 1.2em; color: var(--sub); }
+#offers .s-warranty { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; padding: 10px 12px; }
+#offers .s-warranty summary { cursor: pointer; font-weight: 700; }
+#offers .s-warranty table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+#offers .s-warranty caption { text-align: left; margin-bottom: 6px; color: var(--sub); }
+#offers .s-warranty th, #offers .s-warranty td { padding: 7px 5px; border-bottom: 1px solid var(--line); }
+#offers .s-warranty p { margin: 9px 0; }
+#offers .flagship-offer li + li { margin-top: 12px; }
+#offers .flagship-offer .offer-highlight { display: block; color: #ffb5b5; font-weight: 800; font-size: clamp(18px, 2.6vw, 27px); margin: 3px 0; }
+@media (max-width: 760px) {
+  #offers .promos { grid-template-columns: 1fr; gap: 12px; }
+}
+</style>
 </head><body>
 <header><div class="wrap head"><a class="logo" href="#top">Mercedes-Benz<small>의정부 전시장 · 김중모 차장 개인 안내 페이지</small></a><nav aria-label="주 메뉴"><a href="#offers"><span data-copy="offers_nav">구매 혜택</span></a><a href="#new">신차 소식</a><a href="#models">전 차종·가격</a><a href="colors.html">외장·실내 컬러</a><a href="#story">출고 영상</a><a href="#contact">상담</a></nav><div class="header-visit" id="visitor-counter" aria-label="오늘 방문자 수" title="오늘 방문자"><span class="header-visit-label">오늘 방문자</span><strong id="vc-today" aria-live="polite">–</strong><span class="header-visit-unit">명</span></div></div></header>
 <main><section class="hero" id="top"><div class="wrap hero-grid"><div><div class="eyebrow">MERCEDES-BENZ · UIJEONGBU</div><h1>차량 선택부터 출고까지,<br>김중모 차장이 함께합니다.</h1><p>메르세데스-벤츠 의정부 전시장<br><span data-copy="hero_intro">전 차종 가격과 구매 혜택을 확인하고 상담해 주세요.</span></p><div class="btns"><a class="btn primary" href="#offers"><span data-copy="offers_button">추천 혜택</span></a><a class="btn" href="#models">전 차종 가격 보기</a><a class="btn" href="colors.html">전 차종 컬러 가이드</a><a class="btn" href="https://kjm-approach-auth.kjm032900.workers.dev/" aria-label="관리자 모드 및 어프로치북 접근 인증">관리자 모드 🔒</a></div></div><figure class="hero-photo"><img src="images/kim-jungmo.jpg" alt="메르세데스-벤츠 의정부 전시장 김중모 차장과 S클래스 차량이 함께 나온 실제 사진" width="1274" height="806" fetchpriority="high"><figcaption class="consultant-card" aria-label="김중모 차장 디지털 명함">
@@ -93,7 +128,7 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif
   <a class="consultant-card-location" href="https://map.naver.com/p/search/%EB%A9%94%EB%A5%B4%EC%84%B8%EB%8D%B0%EC%8A%A4-%EB%B2%A4%EC%B8%A0%20%EC%9D%98%EC%A0%95%EB%B6%80%20%EC%A0%84%EC%8B%9C%EC%9E%A5%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C%20%EC%8B%9C%EB%AF%BC%EB%A1%9C%20309" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도에서 메르세데스-벤츠 의정부 전시장 위치 확인">경기도 의정부시 시민로 309 <span aria-hidden="true">↗</span></a>
   <span class="consultant-card-partner">메르세데스-벤츠 공식 파트너 <span aria-hidden="true">|</span> (주)모터원</span>
 </figcaption></figure></div></section>
-<section class="section" id="offers"><div class="wrap"><div class="eyebrow"><span data-copy="offers_eyebrow">PURCHASE OFFERS</span></div><h2><span data-copy="offers_title">특별히 눈여겨볼 차량</span></h2><p class="section-intro">가장 눈여겨볼 특별 조건부터 신형 세단·SUV·전기차 혜택까지 확인하세요. 현금과 벤츠파이낸스 조건을 구분해 안내합니다.</p><p class="muted-note" id="content-status" role="status">차량 가격과 구매 혜택 정보를 불러오는 중입니다.</p><div class="promos" id="promos"></div><div class="offer-follow"><strong>내가 원하는 차종은 할인율이 얼마나 될까요?</strong><p>전 차종의 공식 가격은 아래에서 확인하고, 실제 적용 할인과 금융 조건은 김중모 차장에게 문의해 주세요.</p><a class="btn primary" href="sms:01047250270">차종별 견적 문의</a></div><p class="muted-note" data-copy="promotion_disclaimer">구매 혜택과 금융 조건은 상담으로 확인해 주세요.</p></div></section>
+<section class="section" id="offers"><div class="wrap"><div class="eyebrow"><span data-copy="offers_eyebrow">PURCHASE OFFERS</span></div><h2><span data-copy="offers_title">특별히 눈여겨볼 차량</span></h2><p class="section-intro">E-Class와 GLC의 현금·벤츠파이낸스 할인, S-Class의 재구매 및 타 브랜드 보유 고객 혜택을 확인하세요.</p><p class="muted-note" id="content-status" role="status">차량 가격과 구매 혜택 정보를 불러오는 중입니다.</p><div class="promos" id="promos"></div><article class="promo flagship-offer" aria-label="12월 S-Class 특별 혜택"><figure class="offer-visual"><img src="images/s-class-27my-official.webp" alt="" loading="lazy"><figcaption>모델군 대표 이미지</figcaption></figure><div><small>27MY · 12월 구매 혜택</small><strong>S-Class</strong><ul><li><b>기존 S-Class 보유 고객이 27MY S-Class 재구매 시</b><span class="offer-highlight">S-Class 재구매 특별 할인 4%</span>특별 할인 4%에 재구매 할인 2%와 특별 트레이드인 3%가 모두 적용되면 최대 9% 할인</li></ul><details class="s-warranty"><summary>재구매+ 보증 연장 기준 자세히 보기</summary><div class="s-warranty-body"><p>현재 E-Class 이상을 보유하고 27MY S-Class를 구매하는 고객은, 벤츠가 인정하는 과거 보유 이력에 따라 아래 혜택을 받을 수 있습니다. 이번 구매를 포함해 차수를 확인합니다.</p><table><caption>이번 벤츠 구매 차수별 보증 연장</caption><thead><tr><th scope="col">이번 구매</th><th scope="col">보증 연장</th></tr></thead><tbody><tr><th scope="row">2번째</th><td>1년 · 3만 km</td></tr><tr><th scope="row">3번째</th><td>2년 · 7만 km</td></tr><tr><th scope="row">4번째 이후</th><td>2년 · 7만 km</td></tr></tbody></table><p>예를 들어 과거 E-Class와 현재 S-Class 보유 이력이 모두 인정되면, 이번 신형 S-Class 구매는 3차에 해당합니다. 조건을 충족하면 S-Class 특별 할인 4%와 보증 연장을 함께 적용할 수 있습니다.</p></div></details><ul><li><b>타 브랜드 보유 고객</b><span class="offer-highlight">2% 할인 + 보증 연장</span>조건 충족 시 보증 1년·3만 km 연장</li></ul></div><p>두 프로그램은 중복 적용되지 않습니다. 27MY 메르세데스-마이바흐 S 580 4MATIC(마누팍투어 포함)과 S 680 4MATIC도 대상입니다. 차량 및 보유 이력 요건은 상담 시 확인해 드립니다.</p><a href="sms:01047250270">S-Class 구매 조건 문의 ↗</a></article><div class="offer-follow"><strong>내가 원하는 차종은 할인율이 얼마나 될까요?</strong><p>전 차종의 공식 가격은 아래에서 확인하고, 실제 적용 할인과 금융 조건은 김중모 차장에게 문의해 주세요.</p><a class="btn primary" href="sms:01047250270">차종별 견적 문의</a></div><p class="muted-note" data-copy="promotion_disclaimer">구매 혜택과 금융 조건은 상담으로 확인해 주세요.</p></div></section>
 <section class="section new-section" id="new"><div class="wrap"><div class="eyebrow">NEW ARRIVALS · 2026/2027</div><h2>새롭게 만나는 메르세데스-벤츠</h2><p class="section-intro">국내 공식 출시 신차와 출시 예정 차종을 구분해 안내합니다. 2026년 11월 17일 기준 공식 판매가격을 확인해 보세요.</p><div class="launch-grid">
 <article class="launch"><img loading="lazy" src="images/official-gallery/gle-27my.webp" alt="27년식 신형 GLE 공식 대표 이미지"><div><small>NEW · 27MY · 출시 완료</small><h3>신형 GLE</h3><p>GLE 450 4MATIC AMG Line · 2026.11.17 공식 가격 기준</p><strong>1억 3,670만원</strong><a href="#models" data-find="GLE">차종·가격 살펴보기 →</a></div></article>
 <article class="launch"><img loading="lazy" src="images/official-gallery/gle-coupe-27my.webp" alt="27년식 신형 GLE 쿠페 공식 대표 이미지"><div><small>NEW · 27MY · 출시 완료</small><h3>신형 GLE Coupé</h3><p>GLE 450 4MATIC Coupé · 공식 판매가격</p><strong>1억 4,080만원</strong><a href="#models" data-find="GLE Coupé">차종·가격 살펴보기 →</a></div></article>
@@ -232,7 +267,7 @@ const verifiedModelImages = {
 const modelImageUrl = family => verifiedModelImages[family] || MODEL_IMAGE_OVERRIDES[family] || (data.images[family] ? 'images/' + data.images[family] + '.webp' : '');
 const studioZoomModels = new Set(['C-Class','GLA','GLB','GLE','GLE Coupé','GLS','EQA','EQB','EQE','EQE SUV','EQS SUV','Maybach EQS SUV','Maybach GLS','AMG GLE','AMG GLE Coupé']);
 const families=[...new Set(data.models.map(x=>x.family))];const cats=['전체','세단','SUV','전기차','AMG','마이바흐','쿠페·카브리올레','라이프스타일'];let cat='전체',query='';
-$('promos').innerHTML=data.promotions.map(p=>`<article class="promo"><small>${escape(p.year)} · ${escape(text('promotion_period'))}</small><h3>${escape(p.title)}</h3><div class="price">${won(p.price)}</div><div class="pills"><span class="pill">현금 ${escape(p.cash)}</span><span class="pill">MBF ${escape(p.mbf)}</span></div><p>${escape(p.description)}</p><a href="sms:${escape(data.phone)}">구매 조건 문의 ↗</a></article>`).join('');$('benefitsGrid').innerHTML=data.benefits.map(x=>`<div class="benefit"><h3>${escape(x.title)}</h3><p>${escape(x.desc)}</p></div>`).join('');
+$('promos').innerHTML=data.promotions.map(p=>`<article class="promo"><figure class="offer-visual"><img src="images/${p.title.startsWith('GLC') ? 'glc' : 'e'}.webp" alt="" loading="lazy"><figcaption>모델군 대표 이미지</figcaption></figure><div><small>${escape(p.year)} · ${escape(text('promotion_period'))}</small><h3>${escape(p.title)}</h3><div class="price">${won(p.price)}</div><div class="pills"><span class="pill">현금 ${escape(p.cash)}</span><span class="pill pill-finance">벤츠파이낸스 ${escape(p.mbf)}</span></div></div><p>${escape(p.description)}</p><a href="sms:${escape(data.phone)}">구매 조건 문의 ↗</a></article>`).join('');$('benefitsGrid').innerHTML=data.benefits.map(x=>`<div class="benefit"><h3>${escape(x.title)}</h3><p>${escape(x.desc)}</p></div>`).join('');
 function groupRows(f){return data.models.filter(r=>r.family===f && !r.hiddenFromCatalog && Number.isFinite(r.price))}
 const categoryGroups=['세단','SUV','쿠페·카브리올레','전기차','AMG','마이바흐','라이프스타일'];
 const latestFamilies = new Set(['GLE','GLE Coupé','GLS','GLB Electric','CLA Electric','GLC Electric']);
