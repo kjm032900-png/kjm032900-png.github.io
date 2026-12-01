@@ -48,7 +48,7 @@ jobs:
           assert (base/"index.html").is_file()
           assert (base/"content.json").is_file()
           assert (base/"vehicle-ids.json").is_file()
-          assert (base/"robots.txt").read_text() == "User-agent: *\\nDisallow: /\\n"
+          assert (base/"robots.txt").read_text().splitlines() == ["User-agent: *", "Disallow: /"]
           assert "X-Robots-Tag: noindex" in (base/"_headers").read_text()
           assert not (base/"sitemap.xml").exists()
           assert not (base/".github").exists()
