@@ -38,7 +38,8 @@ jobs:
           # catalog-colors.json and therefore cannot run reliably on this branch.
           # Run syntax checks here; existing dedicated QA workflows remain unchanged.
           node --check scripts/verify-vehicle-share.mjs
-          node --check scripts/verify-approach.mjs\n      - name: Verify preview-only change cannot be deployed by this workflow
+          node --check scripts/verify-approach.mjs 
+      - name: Verify preview-only change cannot be deployed by this workflow
         run: |
           echo "Checks finished. This workflow deliberately has no publishing step."
           echo "Production remains on main; private preview hosting requires separate authentication setup."
