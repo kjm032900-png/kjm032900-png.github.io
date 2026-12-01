@@ -14,8 +14,8 @@
 1. 이 저장소 파일과 `private-preview-kit/`을 새 PRIVATE 저장소에 복사합니다. 기존 공개 `.git` 이력은 가져갈 필요 없습니다.
 2. `private-preview-kit/private-repo-workflow.yml`을 개인 저장소의 `.github/workflows/private-preview.yml`로 복사합니다.
 3. GitHub repository secrets: `CF_PAGES_API_TOKEN` (최소 Pages 배포 권한), `CF_ACCOUNT_ID`.
-4. GitHub repository variables: `CF_PREVIEW_PROJECT` (전용 Pages 프로젝트명), `CF_PRIVATE_PREVIEW_URL` (Access로 로그인 보호되는 'preview 브랜치' 주소).
-5. Access 정책은 본인 이메일/IdP만 허용하고, 전체 `pages.dev` 경로(프로젝트 루트 포함)를 검토합니다. 인증 없이 접속하면 302 Access 로그인으로 가는지 확인합니다.
+4. GitHub repository variables: `CF_PREVIEW_PROJECT` (전용 Pages 프로젝트명), `CF_PRIVATE_PREVIEW_URL` (Access로 로그인 보호되는 'preview 브랜치' 주소), `CF_PREVIEW_PROJECT_ROOT_URL` (Access로 로그인 보호되는 프로젝트 루트 `https://<project>.pages.dev/`).
+5. Access 정책은 본인 이메일/IdP만 허용하고, 전체 `pages.dev` 경로(프로젝트 루트 포함)를 검토합니다. 인증 없이 접속하면 302 Access 로그인으로 가는지 확인합니다. **미리보기 브랜치와 기본 프로젝트 루트 양쪽 모두를 반드시 보호해야 배포가 진행됩니다.**
 6. 미리보기 저장소의 `preview` 브랜치에 수정본을 푸시하면 자동으로 검증·배포됩니다.
 7. 공개 홈페이지 반영은 이 워크플로가 **절대 수행하지 않습니다**. 별도 본인 승인 및 실제 배포 검증이 필요합니다.
 
