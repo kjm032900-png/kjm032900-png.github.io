@@ -39,6 +39,23 @@ jobs:
           # Run syntax checks here; existing dedicated QA workflows remain unchanged.
           node --check scripts/verify-vehicle-share.mjs
           node --check scripts/verify-approach.mjs 
+      - name: Verify preview bundle build and non-indexing safeguards
+        run: |
+          node private-preview-kit/prepare-preview.mjs . .homepage-preview-output
+          python3 - <<'PY'
+          from pathlib import Path
+          base = Path(".homepage-preview-output")
+          assert (base/"index.html").is_file()
+          assert (base/"content.json").is_file()
+          assert (base/"vehicle-ids.json").is_file()
+          assert (base/"robots.txt").read_text() == "User-agent: *\\nDisallow: /\\n"
+          assert "X-Robots-Tag: noindex" in (base/"_headers").read_text()
+          assert not (base/"sitemap.xml").exists()
+          assert not (base/".github").exists()
+          assert not (base/"docs").exists()
+          assert not (base/"private-preview-kit").exists()
+          print("Preview bundle structure and non-indexing checks passed")
+          PY
       - name: Verify preview-only change cannot be deployed by this workflow
         run: |
           echo "Checks finished. This workflow deliberately has no publishing step."
