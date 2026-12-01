@@ -1,5 +1,5 @@
 /** Build a review copy of the existing STATIC site, without deployment. Node 22+. */
-import { cpSync, existsSync, mkdirSync, rmSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, relative } from 'node:path';
 
 const root = resolve(process.argv[2] ?? '.');
@@ -11,6 +11,7 @@ const bannedDirs = new Set(['.git', '.github', 'node_modules', 'docs', 'tests', 
 const bannedFiles = /^(?:README|LICENSE|CHANGELOG|package-lock|package)\b|\.(?:md|mjs|py|sh|yml|yaml|toml|map)$/i;
 function copyDir(src, dest) {
   for (const ent of readdirSync(src, {withFileTypes: true})) {
+    if (/^(?:sitemap\.xml|CNAME|\.env.*|wrangler(?:\..+)?\.(?:json|toml)|.*(?:credentials|secrets|backup).*\.(?:json|txt))$/i.test(ent.name)) continue;
     if (ent.name.startsWith('.') || bannedDirs.has(ent.name)) continue;
     const source = join(src, ent.name), target = join(dest, ent.name);
     if (ent.isSymbolicLink()) throw new Error('Symlink not allowed in preview: ' + relative(root, source));
