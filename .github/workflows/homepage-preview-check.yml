@@ -1,0 +1,42 @@
+name: Homepage preview safety checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-without-publishing:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out proposed change (never deploy)
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate core website data and JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          required = ("index.html", "content.json", "catalog-colors.json", "vehicle-ids.json")
+          for name in required:
+              assert Path(name).is_file(), f"Missing required site file: {name}"
+          for path in Path(".").glob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+              print("JSON OK:", path)
+          PY
+          for file in *.js; do
+            [ -f "$file" ] && node --check "$file"
+          done
+          node scripts/verify-vehicle-share.mjs
+          node scripts/verify-approach.mjs
+      - name: Verify preview-only change cannot be deployed by this workflow
+        run: |
+          echo "Checks finished. This workflow deliberately has no publishing step."
+          echo "Production remains on main; private preview hosting requires separate authentication setup."
