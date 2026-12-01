@@ -27,26 +27,31 @@ jobs:
           CF_ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
           CF_PROJECT: ${{ vars.CF_PREVIEW_PROJECT }}
           PRIVATE_URL: ${{ vars.CF_PRIVATE_PREVIEW_URL }}
+          ROOT_URL: ${{ vars.CF_PREVIEW_PROJECT_ROOT_URL }}
         run: |
           set -euo pipefail
           test -n "$CF_TOKEN"
           test -n "$CF_ACCOUNT"
           test -n "$CF_PROJECT"
           test -n "$PRIVATE_URL"
+          test -n "$ROOT_URL"
       - name: Build preview without modifying production
         run: node private-preview-kit/prepare-preview.mjs . .homepage-preview-output
       - name: Gate deployment on pre-existing Cloudflare Access protection
         env:
           PRIVATE_URL: ${{ vars.CF_PRIVATE_PREVIEW_URL }}
+          ROOT_URL: ${{ vars.CF_PREVIEW_PROJECT_ROOT_URL }}
         run: |
           set -euo pipefail
-          headers="$(mktemp)"
-          curl -sS -D "$headers" -o /dev/null --max-time 15 "$PRIVATE_URL" || true
-          if ! grep -Eiq '^location:.*(cloudflareaccess\.com|/cdn-cgi/access/)' "$headers"; then
-            echo "::error::No Cloudflare Access redirect confirmed. DEPLOYMENT BLOCKED."
-            exit 1
-          fi
-          echo "Cloudflare Access redirect confirmed before upload"
+          for url in "$PRIVATE_URL" "$ROOT_URL"; do
+            headers="$(mktemp)"
+            curl -sS -D "$headers" -o /dev/null --max-time 15 "$url" || true
+            if ! grep -Eiq '^location:.*(cloudflareaccess\.com|/cdn-cgi/access/)' "$headers"; then
+              echo "::error::Cloudflare Access redirect not confirmed on one of the project domains. DEPLOYMENT BLOCKED."
+              exit 1
+            fi
+          done
+          echo "Access protection confirmed for preview and project root"
       - name: Validate JSON syntax
         run: |
           node --input-type=module <<'JS'
@@ -66,9 +71,11 @@ jobs:
           PRIVATE_URL: ${{ vars.CF_PRIVATE_PREVIEW_URL }}
         run: |
           set -euo pipefail
-          headers="$(mktemp)"
-          curl -sS -D "$headers" -o /dev/null --max-time 15 "$PRIVATE_URL" || true
-          grep -Eiq '^location:.*(cloudflareaccess\.com|/cdn-cgi/access/)' "$headers" || {
-            echo "::error::Access protection check failed after deployment."
-            exit 1
-          }
+          for url in "$PRIVATE_URL" "$ROOT_URL"; do
+            headers="$(mktemp)"
+            curl -sS -D "$headers" -o /dev/null --max-time 15 "$url" || true
+            grep -Eiq '^location:.*(cloudflareaccess\.com|/cdn-cgi/access/)' "$headers" || {
+              echo "::error::Access protection check failed on one of the project domains."
+              exit 1
+            }
+          done
