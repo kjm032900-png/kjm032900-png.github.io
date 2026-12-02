@@ -60,10 +60,13 @@ try {
   download.hidden = false;
   const {getDocument, GlobalWorkerOptions} = await import(pdfJsRoot + 'legacy/build/pdf.mjs');
   GlobalWorkerOptions.workerSrc = pdfJsRoot + 'legacy/build/pdf.worker.mjs';
-  pdf = await getDocument({
-    url:url.href, disableRange:true, cMapUrl:pdfJsRoot + 'cmaps/', cMapPacked:true,
+  const relay = 'https://kjm-approach-auth.kjm032900.workers.dev/public-catalogue.pdf?id=' + encodeURIComponent(id);
+  const openPdf = source => getDocument({
+    url:source, disableStream:true, cMapUrl:pdfJsRoot + 'cmaps/', cMapPacked:true,
     standardFontDataUrl:pdfJsRoot + 'standard_fonts/', wasmUrl:pdfJsRoot + 'wasm/'
   }).promise;
+  try { pdf = await openPdf(relay); }
+  catch { pdf = await openPdf(url.href); }
   prev.addEventListener('click', () => { pageNumber--; renderPage(); });
   next.addEventListener('click', () => { pageNumber++; renderPage(); });
   zoomOut.addEventListener('click', () => { zoom -= 0.25; renderPage(); });
@@ -74,6 +77,6 @@ try {
   });
   await renderPage();
 } catch (error) {
-  console.error('Catalogue viewer:', error);
+  console.error('Catalogue viewer:', error.message);
   status.textContent = '카탈로그를 표시할 수 없습니다. 잠시 후 다시 열어 주세요.';
 }
