@@ -21,6 +21,7 @@
       }
     } catch (error) { /* Invalid catalogue URL: use the official catalogue index. */ }
     return {
+      id: pdf ? key : null,
       url: pdf || DEFAULT_CATALOGUE,
       pdf: Boolean(pdf),
       title: entry.title || row.family,
@@ -96,13 +97,13 @@
       actions.className = 'share-catalogue-actions';
       const open = document.createElement('a');
       open.className = 'share-catalogue-open';
-      open.href = doc.url;
+      open.href = doc.pdf ? './catalogue-viewer.html?id=' + encodeURIComponent(doc.id) : doc.url;
       open.target = '_blank';
       open.rel = 'noopener noreferrer';
-      open.textContent = doc.pdf ? '공식 카탈로그 보기·다운로드 ↗' : '공식 카탈로그 목록 보기 ↗';
+      open.textContent = doc.pdf ? '공식 카탈로그 보기 ↗' : '공식 카탈로그 목록 보기 ↗';
       const copy = document.createElement('button');
       copy.type = 'button';
-      copy.dataset.copyCatalogue = doc.url;
+      copy.dataset.copyCatalogue = open.href;
       copy.textContent = doc.pdf ? '카탈로그 링크 복사' : '목록 링크 복사';
       actions.append(open, copy);
       entry.appendChild(actions);

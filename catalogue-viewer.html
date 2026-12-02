@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메르세데스-벤츠 공식 카탈로그</title>
+  <style>
+    :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101820;color:#f1f5f9}
+    body{margin:0} header{padding:1rem;background:#172635}
+    h1{font-size:1.3rem;margin:0 0 .75rem} nav{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+    button,a{font:inherit;color:inherit;padding:.55rem .7rem;border:1px solid #68839d;border-radius:.4rem;background:#233b51;text-decoration:none}
+    button:disabled{opacity:.45} main{overflow:auto;padding:1rem;text-align:center}
+    canvas{margin:auto;display:block;background:white} [hidden]{display:none!important}
+  </style>
+  <script type="module" src="./catalogue-viewer.js"></script>
+</head>
+<body>
+  <header>
+    <h1 id="title">메르세데스-벤츠 공식 카탈로그</h1>
+    <nav aria-label="카탈로그 도구">
+      <a href="./">홈페이지</a>
+      <button id="prev" type="button" disabled>이전</button>
+      <output id="pages" aria-live="polite"></output>
+      <button id="next" type="button" disabled>다음</button>
+      <button id="zoomOut" type="button" aria-label="축소" disabled>−</button>
+      <button id="zoomIn" type="button" aria-label="확대" disabled>＋</button>
+      <a id="download" hidden>PDF 다운로드</a>
+    </nav>
+  </header>
+  <main id="reader">
+    <p id="status" role="status">카탈로그를 여는 중입니다…</p>
+    <canvas id="page" aria-label="카탈로그 현재 페이지" hidden></canvas>
+  </main>
+</body>
+</html>
