@@ -58,10 +58,10 @@ try {
   download.target = '_blank';
   download.rel = 'noopener noreferrer';
   download.hidden = false;
-  const {getDocument, GlobalWorkerOptions} = await import(pdfJsRoot + 'build/pdf.mjs');
-  GlobalWorkerOptions.workerSrc = pdfJsRoot + 'build/pdf.worker.mjs';
+  const {getDocument, GlobalWorkerOptions} = await import(pdfJsRoot + 'legacy/build/pdf.mjs');
+  GlobalWorkerOptions.workerSrc = pdfJsRoot + 'legacy/build/pdf.worker.mjs';
   pdf = await getDocument({
-    url:url.href, cMapUrl:pdfJsRoot + 'cmaps/', cMapPacked:true,
+    url:url.href, disableRange:true, cMapUrl:pdfJsRoot + 'cmaps/', cMapPacked:true,
     standardFontDataUrl:pdfJsRoot + 'standard_fonts/', wasmUrl:pdfJsRoot + 'wasm/'
   }).promise;
   prev.addEventListener('click', () => { pageNumber--; renderPage(); });
@@ -73,6 +73,7 @@ try {
     resizeTimer = setTimeout(renderPage, 150);
   });
   await renderPage();
-} catch {
+} catch (error) {
+  console.error('Catalogue viewer:', error);
   status.textContent = '카탈로그를 표시할 수 없습니다. 잠시 후 다시 열어 주세요.';
 }
