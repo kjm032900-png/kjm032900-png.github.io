@@ -46,7 +46,7 @@ async function renderPage() {
 
 try {
   const id = new URLSearchParams(location.search).get('id');
-  const response = await fetch('./catalog-links.json');
+  const response = await fetch('./catalog-links.json?v=20261202-current');
   if (!response.ok) throw new Error('Catalogue index unavailable');
   const {catalogs} = await response.json();
   if (!id || !Object.hasOwn(catalogs, id)) throw new Error('Unknown catalogue');
@@ -65,8 +65,8 @@ try {
     url:source, disableStream:true, cMapUrl:pdfJsRoot + 'cmaps/', cMapPacked:true,
     standardFontDataUrl:pdfJsRoot + 'standard_fonts/', wasmUrl:pdfJsRoot + 'wasm/'
   }).promise;
-  try { pdf = await openPdf(relay); }
-  catch { pdf = await openPdf(url.href); }
+  try { pdf = await openPdf(url.href); }
+  catch { pdf = await openPdf(relay); }
   prev.addEventListener('click', () => { pageNumber--; renderPage(); });
   next.addEventListener('click', () => { pageNumber++; renderPage(); });
   zoomOut.addEventListener('click', () => { zoom -= 0.25; renderPage(); });
@@ -78,5 +78,5 @@ try {
   await renderPage();
 } catch (error) {
   console.error('Catalogue viewer:', error.message);
-  status.textContent = '카탈로그를 표시할 수 없습니다. 잠시 후 다시 열어 주세요.';
+  status.textContent = 'PDF를 불러오지 못했습니다. 공식 카탈로그 목록에서 해당 차종을 확인해 주세요.';
 }

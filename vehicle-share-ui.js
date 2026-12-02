@@ -106,6 +106,12 @@
       copy.dataset.copyCatalogue = open.href;
       copy.textContent = doc.pdf ? '카탈로그 링크 복사' : '목록 링크 복사';
       actions.append(open, copy);
+      if (doc.pdf) {
+        const download = open.cloneNode();
+        download.href = doc.url;
+        download.textContent = '원본 PDF 다운로드';
+        actions.appendChild(download);
+      }
       entry.appendChild(actions);
       if (!doc.pdf) {
         const note = document.createElement('p');
@@ -116,6 +122,13 @@
       list.appendChild(entry);
     }
     panel.appendChild(list);
+    const official = document.createElement('a');
+    official.href = DEFAULT_CATALOGUE;
+    official.target = '_blank';
+    official.rel = 'noopener noreferrer';
+    official.className = 'share-action-note';
+    official.textContent = '벤츠코리아 공식 카탈로그 목록 ↗';
+    panel.appendChild(official);
     const feedback = document.createElement('p');
     feedback.id = 'catalogCopyFeedback';
     feedback.className = 'catalog-copy-feedback';
@@ -149,7 +162,7 @@
           : '복사창에서 카탈로그 링크를 확인해 주세요.';
       });
     }
-    fetch('./catalog-links.json', { cache: 'no-cache' })
+    fetch('./catalog-links.json?v=20261202-current', { cache: 'no-cache' })
       .then(response => { if (!response.ok) throw Error('Catalogue HTTP ' + response.status); return response.json(); })
       .then(registry => {
         if (!registry || registry.version !== 1 || !registry.catalogs || !registry.familyToCatalog)
