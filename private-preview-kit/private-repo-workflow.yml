@@ -1,0 +1,81 @@
+# INSTALL ONLY inside the NEW PRIVATE repository as .github/workflows/private-preview.yml
+# Never install this deployment workflow in the current public homepage repo.
+name: Private homepage preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [preview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-homepage-preview
+  cancel-in-progress: true
+
+jobs:
+  private-preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check required credentials
+        env:
+          CF_TOKEN: ${{ secrets.CF_PAGES_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_PROJECT: ${{ vars.CF_PREVIEW_PROJECT }}
+          PRIVATE_URL: ${{ vars.CF_PRIVATE_PREVIEW_URL }}
+          ROOT_URL: ${{ vars.CF_PREVIEW_PROJECT_ROOT_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$CF_TOKEN"
+          test -n "$CF_ACCOUNT"
+          test -n "$CF_PROJECT"
+          test -n "$PRIVATE_URL"
+          test -n "$ROOT_URL"
+      - name: Build preview without modifying production
+        run: node private-preview-kit/prepare-preview.mjs . .homepage-preview-output
+      - name: Gate deployment on pre-existing Cloudflare Access protection
+        env:
+          PRIVATE_URL: ${{ vars.CF_PRIVATE_PREVIEW_URL }}
+          ROOT_URL: ${{ vars.CF_PREVIEW_PROJECT_ROOT_URL }}
+        run: |
+          set -euo pipefail
+          for url in "$PRIVATE_URL" "$ROOT_URL"; do
+            headers="$(mktemp)"
+            curl -sS -D "$headers" -o /dev/null --max-time 15 "$url" || true
+            if ! grep -Eiq '^location:.*(cloudflareaccess\.com|/cdn-cgi/access/)' "$headers"; then
+              echo "::error::Cloudflare Access redirect not confirmed on one of the project domains. DEPLOYMENT BLOCKED."
+              exit 1
+            fi
+          done
+          echo "Access protection confirmed for preview and project root"
+      - name: Validate JSON syntax
+        run: |
+          node --input-type=module <<'JS'
+          import { readdirSync, readFileSync } from 'node:fs';
+          for (const n of readdirSync('.homepage-preview-output').filter(n=>n.endsWith('.json'))) {
+            JSON.parse(readFileSync('.homepage-preview-output/'+n,'utf8'));
+          }
+          JS
+      - name: Deploy ONLY to a dedicated preview Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_PROJECT: ${{ vars.CF_PREVIEW_PROJECT }}
+        run: npx --yes wrangler@4 pages deploy .homepage-preview-output --project-name="$CF_PROJECT" --branch=preview
+      - name: Verify preview is still identity-protected
+        env:
+          PRIVATE_URL: ${{ vars.CF_PRIVATE_PREVIEW_URL }}
+        run: |
+          set -euo pipefail
+          for url in "$PRIVATE_URL" "$ROOT_URL"; do
+            headers="$(mktemp)"
+            curl -sS -D "$headers" -o /dev/null --max-time 15 "$url" || true
+            grep -Eiq '^location:.*(cloudflareaccess\.com|/cdn-cgi/access/)' "$headers" || {
+              echo "::error::Access protection check failed on one of the project domains."
+              exit 1
+            }
+          done
