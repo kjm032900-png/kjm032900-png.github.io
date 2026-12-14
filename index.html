@@ -137,7 +137,40 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif
 </style><style>#offers .trade{margin-top:18px;border:1px solid #77bcdf;border-radius:10px;background:#12212d;overflow:hidden}#offers .trade h2{background:#8bd4ff;color:#102532;padding:8px 14px;margin:0;font-size:18px}#offers .trade>p{padding:12px 14px 0}#offers .trade table{width:100%;border-collapse:collapse}#offers .trade th,#offers .trade td{text-align:left;padding:9px 14px;border-top:1px solid #344d5e}#offers .trade th{width:43%;font-weight:600;color:#c9daea}#offers .trade td{font-weight:750;color:#f3f9ff}#offers .trade .requirement{color:#a9ddff;margin:0;padding:10px 14px 12px;border-top:1px solid #344d5e}#offers .trade small{display:block;font-weight:400;color:#c9daea;font-size:.82rem}
 #offers .trade{grid-column:1 / -1;margin-top:0}
 #offers .trade .requirement strong{display:inline;font-size:inherit}
-</style><style>.dec05-public{border:2px solid #82d6ff;border-radius:12px;padding:24px;background:linear-gradient(120deg,#153c55,#13232f);margin-bottom:24px}.dec05-public>span,.dec05-label{display:inline-block;background:#ffe18a;color:#302400;padding:6px 10px;border-radius:5px;font-weight:800}.dec05-public h3{font-size:24px;margin:14px 0}.dec05-public strong{font-size:32px;color:#ffe18a}.dec05-public small{display:block;line-height:1.6}.dec05-public a{display:inline-block;margin-top:14px;text-decoration:underline;padding:8px 0}#dec05-gle-offer{border:2px solid #82d6ff;scroll-margin-top:160px}@media(max-width:600px){.dec05-public{padding:18px}.dec05-public h3{font-size:21px}}</style></head><body>
+</style><style>.dec05-public{border:2px solid #82d6ff;border-radius:12px;padding:24px;background:linear-gradient(120deg,#153c55,#13232f);margin-bottom:24px}.dec05-public>span,.dec05-label{display:inline-block;background:#ffe18a;color:#302400;padding:6px 10px;border-radius:5px;font-weight:800}.dec05-public h3{font-size:24px;margin:14px 0}.dec05-public strong{font-size:32px;color:#ffe18a}.dec05-public small{display:block;line-height:1.6}.dec05-public a{display:inline-block;margin-top:14px;text-decoration:underline;padding:8px 0}#dec05-gle-offer{border:2px solid #82d6ff;scroll-margin-top:160px}@media(max-width:600px){.dec05-public{padding:18px}.dec05-public h3{font-size:21px}}</style><style>
+:is(#groups.chips,.filters .cat-row,#models #filters):has(.pick-row){
+  display:flex!important;flex-flow:column nowrap!important;align-items:stretch!important;
+  gap:8px!important;min-width:0;flex:1;overflow:visible!important
+}
+.pick-row{display:flex;gap:6px;flex-wrap:wrap}
+.pick-row:first-child{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.pick-row .pick{font-size:14px!important;font-weight:650;white-space:nowrap;border-radius:9px!important;min-height:38px;padding:6px 4px!important;min-width:0}
+.pick-row:not(:first-child) .pick{flex:1}
+.pick-row .pick[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px;text-decoration:underline;text-underline-offset:4px}
+.ev{--tone:#115996;--wash:#daeeff}
+.amg{--tone:#a11f30;--wash:#ffe1e3}
+.gold{--tone:#79500e;--wash:#f9ebc9}
+.mint{--tone:#086455;--wash:#d3f6eb}
+html body :is(#groups,#models,.filters) .pick-row .pick:is(.ev,.amg,.gold,.mint){
+  background:var(--wash)!important;color:var(--tone)!important;border:1px solid var(--tone)!important
+}
+html body :is(#groups,#models,.filters) .pick-row .pick:is(.ev,.amg,.gold,.mint)[aria-pressed=true],html body .lineup-tag:is(.ev,.amg,.gold,.mint){
+  background:var(--tone)!important;color:white!important
+}
+.lineup-tag{display:inline-block;margin:2px 3px;padding:3px 7px;font:bold 12px/1.5 system-ui,sans-serif;border-radius:5px;white-space:nowrap}
+:is(.family-card,.model,.card,tr td:first-child):has(.lineup-tag.ev){--stripe:#2683d0}
+:is(.family-card,.model,.card,tr td:first-child):has(.lineup-tag.mint){--stripe:#159d82}
+:is(.family-card,.model,.card,tr td:first-child):has(.lineup-tag.gold){--stripe:#b78b38}
+:is(.family-card,.model,.card,tr td:first-child):has(.lineup-tag.amg){--stripe:#de394b}
+html body :is(.family-card,.model,.card,tr td:first-child):has(.lineup-tag){border-left:5px solid var(--stripe)!important}
+@media(max-width:900px){.pick-row:first-child{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:580px){.pick-row:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#models .toolbar:has(#filters){display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#models .toolbar #search{width:100%;max-width:none;order:-1}
+#models .pick-row:first-child{grid-template-columns:repeat(10,minmax(0,1fr))}
+#models .model-heading .lineup-tag{margin:2px;font-size:11px}
+</style></head><body>
 <header><div class="wrap head"><a class="logo" href="#top">Mercedes-Benz<small>의정부 전시장 · 김중모 차장 개인 안내 페이지</small></a><nav aria-label="주 메뉴"><a href="#offers"><span data-copy="offers_nav">구매 혜택</span></a><a href="#new">신차 소식</a><a href="#models">전 차종·가격</a><a href="colors.html">외장·실내 컬러</a><a href="#story">출고 영상</a><a href="#contact">상담</a></nav><div class="header-visit" id="visitor-counter" aria-label="오늘 방문자 수" title="오늘 방문자"><span class="header-visit-label">오늘 방문자</span><strong id="vc-today" aria-live="polite">–</strong><span class="header-visit-unit">명</span></div></div></header>
 <main><section class="hero" id="top"><div class="wrap hero-grid"><div><div class="eyebrow">MERCEDES-BENZ · UIJEONGBU</div><h1>차량 선택부터 출고까지,<br>김중모 차장이 함께합니다.</h1><p>메르세데스-벤츠 의정부 전시장<br><span data-copy="hero_intro">전 차종 가격과 구매 혜택을 확인하고 상담해 주세요.</span></p><div class="btns"><a class="btn primary" href="#offers"><span data-copy="offers_button">추천 혜택</span></a><a class="btn" href="#models">전 차종 가격 보기</a><a class="btn" href="colors.html">전 차종 컬러 가이드</a><a class="btn" href="https://kjm-approach-auth.kjm032900.workers.dev/" aria-label="관리자 모드 및 어프로치북 접근 인증">관리자 모드 🔒</a></div></div><figure class="hero-photo"><img src="images/kim-jungmo.jpg" alt="메르세데스-벤츠 의정부 전시장 김중모 차장과 S클래스 차량이 함께 나온 실제 사진" width="1274" height="806" fetchpriority="high"><figcaption class="consultant-card" aria-label="김중모 차장 디지털 명함">
   <span class="consultant-card-kicker">MERCEDES-BENZ · UIJEONGBU SHOWROOM</span>
@@ -173,7 +206,7 @@ body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif
 <article class="launch"><img loading="lazy" src="images/v.webp" alt="신형 V-Class 대표 이미지"><div><small>27MY · 프리미엄 MPV</small><h3>V 300 d 4MATIC</h3><p>Exclusive · 공간과 편안함을 위한 선택</p><strong data-card-price="v_class">가격 확인 중</strong><a href="#models" data-find="V-Class">모델 알아보기 →</a></div></article>
 </div><div class="flagship-grid"><article class="flagship"><img loading="lazy" src="images/s.webp" alt="27MY 신형 S-Class 공식 카탈로그 이미지"><div><small>NEW S-CLASS · 27MY</small><h3>신형 S-Class</h3><p>플래그십 세단의 최신 라인업. 모델별 공식 가격과 상세 사양을 확인하세요.</p><a href="#models" data-find="S-Class">신형 S클래스 가격 보기 →</a></div></article><article class="flagship"><img loading="lazy" src="images/maybach-s.webp" alt="신형 Mercedes-Maybach S-Class 대표 이미지"><div><small>MERCEDES-MAYBACH</small><h3>신형 마이바흐 S-Class</h3><p>최상위 럭셔리 세단. S 580·S 680 등 트림별 가격 상담.</p><a href="#models" data-find="Maybach S-Class">마이바흐 가격 보기 →</a></div></article></div></div></section>
 <section class="section g63-section"><div class="wrap"><div class="g63-feature"><img src="images/amg-g63-my27.webp" loading="lazy" alt="사용자가 선정한 MY27 Mercedes-AMG G 63 대표 차량 사진"><div><div class="eyebrow">G-CLASS · IMMEDIATE DELIVERY INQUIRY</div><h2>G 63, 빠른 출고 상담</h2><p>Mercedes-AMG G 63 차량은 즉시 출고 가능한 물량이 안내된 바 있습니다. 현재 가능한 색상·사양·출고 일정은 내부 재고를 직접 확인해 드립니다.</p><div class="btns"><a class="btn primary" href="sms:01047250270">G 63 재고 문의</a><a class="btn" href="#models" data-find="AMG G 63">G-Class 가격 보기</a></div><small>※ 실시간 재고 연동은 제공되지 않으며 즉시 출고를 보장하지 않습니다.</small></div></div></div></section>
-<section class="section" id="models"><div class="wrap"><div class="eyebrow">MODEL & PRICE</div><h2>전 차종, 사진부터 트림별 가격까지</h2><p class="section-intro">세단·SUV·AMG·마이바흐·전기차를 차체 유형별로 비교하세요. 신형 GLE·GLS 등은 공식 27MY 기준으로 안내합니다. 모델을 누르면 <strong>트림별 가격·공식 카탈로그(PDF)</strong>를 확인할 수 있습니다. PDF를 열어 다운로드하거나 링크를 복사해 카카오톡으로 간편하게 전달하세요. 외장·실내 컬러도 차종별로 확인할 수 있습니다. 공식 가격표에 수록된 차량이 모두 구매 가능하다는 뜻은 아닙니다.</p><div class="toolbar"><div class="filters" id="filters" aria-label="차량 분류"></div><input class="search" id="search" type="search" placeholder="모델 검색 · E 200, GLE, AMG..." aria-label="차량 검색"></div><div class="count" id="count"></div><div class="catalog-load-warning" id="catalogLoadWarning" role="status" aria-live="polite" hidden><p id="catalogLoadWarningText">차량 목록을 불러오지 못했습니다.</p><button id="catalogRetryButton" type="button">차량 목록 다시 불러오기</button></div><div class="models" id="modelGrid"></div><p class="muted-note" data-copy="price_note">가격 자료를 불러온 후 기준일을 안내합니다.</p><div class="btns" style="margin-top:24px"><a class="btn" href="https://www.mercedes-benz.co.kr/passengercars/models/catalog.html" target="_blank" rel="noopener">벤츠코리아 공식 카탈로그</a><a class="btn" href="https://www.mercedes-benz.co.kr/passengercars/buy/new-car/search-results.html/vehicleCategory-new-passenger-cars/sortType-price-asc" target="_blank" rel="noopener">공식 차량 검색</a></div></div></section>
+<section class="section" id="models"><div class="wrap"><div class="eyebrow">MODEL & PRICE</div><h2>전 차종, 사진부터 트림별 가격까지</h2><p class="section-intro">차종을 선택하거나 전기차·AMG·마이바흐·PHEV를 모아보세요. 신형 GLE·GLS 등은 공식 27MY 기준으로 안내합니다. 모델을 누르면 <strong>트림별 가격·공식 카탈로그(PDF)</strong>를 확인할 수 있습니다. PDF를 열어 다운로드하거나 링크를 복사해 카카오톡으로 간편하게 전달하세요. 외장·실내 컬러도 차종별로 확인할 수 있습니다. 공식 가격표에 수록된 차량이 모두 구매 가능하다는 뜻은 아닙니다.</p><div class="toolbar"><div class="filters" id="filters" aria-label="차량 분류"></div><input class="search" id="search" type="search" placeholder="모델 검색 · E 200, GLE, AMG..." aria-label="차량 검색"></div><div class="count" id="count"></div><div class="catalog-load-warning" id="catalogLoadWarning" role="status" aria-live="polite" hidden><p id="catalogLoadWarningText">차량 목록을 불러오지 못했습니다.</p><button id="catalogRetryButton" type="button">차량 목록 다시 불러오기</button></div><div class="models" id="modelGrid"></div><p class="muted-note" data-copy="price_note">가격 자료를 불러온 후 기준일을 안내합니다.</p><div class="btns" style="margin-top:24px"><a class="btn" href="https://www.mercedes-benz.co.kr/passengercars/models/catalog.html" target="_blank" rel="noopener">벤츠코리아 공식 카탈로그</a><a class="btn" href="https://www.mercedes-benz.co.kr/passengercars/buy/new-car/search-results.html/vehicleCategory-new-passenger-cars/sortType-price-asc" target="_blank" rel="noopener">공식 차량 검색</a></div></div></section>
 <section class="section" id="benefits"><div class="wrap"><div class="eyebrow">PURCHASE GUIDE</div><h2>구매 방식에 따라 달라지는 혜택</h2><p class="section-intro">차량가격 외에도 현금·벤츠파이낸스·리스·렌트 조건을 함께 비교해 드립니다.</p><div class="benefits" id="benefitsGrid"></div></div></section>
 <section class="section" id="story">
   <div class="wrap">
@@ -300,24 +333,108 @@ const verifiedModelImages = {
 };
 const modelImageUrl = family => verifiedModelImages[family] || MODEL_IMAGE_OVERRIDES[family] || (data.images[family] ? 'images/' + data.images[family] + '.webp' : '');
 const studioZoomModels = new Set(['C-Class','GLA','GLB','GLE','GLE Coupé','GLS','EQA','EQB','EQE','EQE SUV','EQS SUV','Maybach EQS SUV','Maybach GLS','AMG GLE','AMG GLE Coupé']);
-const families=[...new Set(data.models.map(x=>x.family))];const cats=['전체','세단','SUV','전기차','AMG','마이바흐','쿠페·카브리올레','라이프스타일'];let cat='전체',query='';
+const families=[...new Set(data.models.map(x=>x.family))];
+const lineup=(()=>{
+// Shared display rules. A grouped catalogue card supplies its actual trim names.
+const families = ['A-Class','CLA','C-Class','E-Class','S-Class','GLA','GLB','GLC','GLE','GLS','G-Class','CLE','SL','GT','EQA','EQB','EQE','EQS','V-Class'];
+const features = ['전기차','AMG','마이바흐','PHEV'];
+const bodies = ['세단','SUV','쿠페','카브리올레','해치백','밴'];
+const colors = ['ev','amg','gold','mint'];
+const brand = /^(?:(?:Mercedes|M)[‐‑–-])?(?:AMG|Maybach|MM)\s+/i;
+const amg = /^(?:(?:Mercedes|M)[‐‑–-])?AMG\s+(?!Line\b)/i;
+function performance(m) {
+  return (m.trims?.length ? m.trims : [m.name]).every(t=>amg.test(t) && !/AMG[ -]*Line/i.test(t));
+}
+function family(m) {
+  const prefix = m.name.replace(brand,'').match(/^([A-Z]+)(?=\s|\d|-|$)/)?.[1];
+  if (!prefix) return m.group;
+  const key = prefix.length===1 ? prefix+'-Class' : prefix;
+  return families.includes(key) ? key : m.group;
+}
+const electric = m => m.group==='전기차' || /^(EQA|EQB|EQE|EQS)$/.test(family(m)) || /\belectric\b|^G 580\b/i.test(m.name);
+const maybach = m => /^(?:MM|Maybach|Mercedes[‐‑–-]Maybach)\s/i.test(m.name);
+const names = m => [m.name,...(m.trims||[])].join(' ');
+const plug = m => /\bE 350\s?e\b|\bE 53\b|\bS 63\b|GT 63 S E Performance|\bPHEV\b/i.test(names(m));
+function inFamily(m,key) {
+  const f=family(m);
+  switch(key){
+    case '전체': case 'all': return true;
+    case '전기차': return electric(m);
+    case 'AMG': return performance(m);
+    case '마이바흐': return maybach(m);
+    case 'PHEV': return plug(m);
+    case '세단': return ['CLA','C-Class','E-Class','S-Class','EQE','EQS'].includes(f) && !inFamily(m,'SUV') || m.group==='세단';
+    case 'SUV': return /^(GL[ABCES]|G-Class|EQA|EQB)$/.test(f) || /SUV/.test(m.name) || (f==='EQS' && (maybach(m)||/580/.test(m.name)));
+    case '쿠페': return f==='GT'||/\bCp\b|Coup[eé]/i.test(names(m));
+    case '카브리올레': return f==='SL'||/Cabriolet/i.test(names(m));
+    case '해치백': return f==='A-Class' && m.group!=='세단';
+    case '밴': return f==='V-Class';
+    default: return f===key;
+  }
+}
+function rank(m) {
+  return performance(m)?3:electric(m)?2:maybach(m)?1:0;
+}
+function compareLineup(a,b) {
+  return families.indexOf(family(a))-families.indexOf(family(b)) || rank(a)-rank(b);
+}
+function modelTag(m) {
+  const label=k=>k==='PHEV' && m.trims?.some(name=>!plug({name})) ? 'PHEV 포함' : k;
+  return features.map((k,i)=>inFamily(m,k)?'<span class="lineup-tag '+colors[i]+'">'+label(k)+'</span>':'').join('');
+}
+function choices(rows) {
+  return ['전체',...families,...features,...bodies].filter(k=>k==='전체'||rows.some(m=>inFamily(m,k)));
+}
+function controls(rows,selected,attr='group',cls='',all='전체'){
+  const keys=choices(rows);
+  return [[all,...families],features,bodies].map((group,i)=>{
+    const buttons=group.filter(k=>k===all||keys.includes(k)).map(k=>{
+      const active=selected===k;
+      const tone=i===1?' '+colors[features.indexOf(k)]:'';
+      return '<button type="button" class="pick '+cls+tone+(active?' active':'')+'" data-'+attr+'="'+k+'" aria-pressed="'+active+'">'+(k===all?'전체':k)+'</button>';
+    }).join('');
+    return '<div class="pick-row" role="group" aria-label="'+['차종별 찾기','특성별 모아보기','차체별 모아보기'][i]+'">'+buttons+'</div>';
+  }).join('');
+}
+
+return {controls,choices,inFamily,performance,compareLineup,modelTag};
+})();
+function describe(f){
+  const rr=groupRows(f);
+  return {name:f,group:rr[0]?.category,trims:rr.map(r=>r.trim)};
+}
+const lineupRows=families.filter(f=>groupRows(f).length).map(describe);
+const cats=lineup.choices(lineupRows);
+function pickers(){return lineup.controls(lineupRows,cat,'cat','filter')}
+let cat='전체',query='';
 if (!text('promotion_period').startsWith('12월')) { document.querySelector('.december-overview').hidden = true; $('promos').innerHTML=data.promotions.map(p=>`<article class="promo"><figure class="offer-visual"><img src="images/${p.title.startsWith('GLC') ? 'glc' : 'e'}.webp" alt="" loading="lazy"><figcaption>모델군 대표 이미지</figcaption></figure><div><small>${escape(p.year)} · ${escape(text('promotion_period'))}</small><h3>${escape(p.title)}</h3><div class="price">${won(p.price)}</div><div class="pills"><span class="pill">현금 ${escape(p.cash)}</span><span class="pill pill-finance">벤츠파이낸스 ${escape(p.mbf)}</span></div></div><p>${escape(p.description)}</p><a href="sms:${escape(data.phone)}">구매 조건 문의 ↗</a></article>`).join(''); }
 $('benefitsGrid').innerHTML=data.benefits.map(x=>`<div class="benefit"><h3>${escape(x.title)}</h3><p>${escape(x.desc)}</p></div>`).join('');
 function groupRows(f){return data.models.filter(r=>r.family===f && !r.hiddenFromCatalog && Number.isFinite(r.price))}
 const categoryGroups=['세단','SUV','쿠페·카브리올레','전기차','AMG','마이바흐','라이프스타일'];
 const latestFamilies = new Set(['GLE','GLE Coupé','GLS','GLB Electric','CLA Electric','GLC Electric']);
 const categoryTitle = {'세단':'Sedan','SUV':'SUV','쿠페·카브리올레':'Coupé & Cabriolet','전기차':'Electric','AMG':'Mercedes-AMG','마이바흐':'Mercedes-Maybach','라이프스타일':'V-Class'};
+function filteredRows(f){
+  const all=groupRows(f);
+  if(!['PHEV','카브리올레','쿠페'].includes(cat))return all;
+  const selected=all.filter(r=>lineup.inFamily({name:r.trim,group:r.category},cat));
+  return selected.length ? selected : all;
+}
 function render(){
+  $('filters').querySelectorAll('[data-cat]').forEach(el=>{
+    el.classList.toggle('active',el.dataset.cat===cat);
+    el.setAttribute('aria-pressed',String(el.dataset.cat===cat));
+  });
   const list=families.filter(f=>{
     const rr=groupRows(f);
-    return rr.length && (cat==='전체'||rr.some(r=>r.category===cat)) &&
-      (!query||f.toLowerCase().includes(query)||rr.some(r=>r.trim.toLowerCase().includes(query)));
+    return rr.length && lineup.inFamily(describe(f),cat) &&
+      (!query||(query==='amg'?lineup.performance(describe(f)):f.toLowerCase().includes(query)||rr.some(r=>r.trim.toLowerCase().includes(query))));
   });
-  const visible=list.flatMap(f=>groupRows(f));
+  list.sort((a,b)=>lineup.compareLineup(describe(a),describe(b)));
+  const visible=list.flatMap(f=>filteredRows(f));
   $('count').textContent=`${list.length}개 모델군 · ${visible.length}개 트림 · 가격 기준 2026.11.17`;
   const grid=$('modelGrid');
   const cardFor=f=>{
-    const rr=groupRows(f), priced=rr.filter(r=>r.price!==null);
+    const rr=filteredRows(f), priced=rr.filter(r=>r.price!==null);
     const min=priced.length?Math.min(...priced.map(r=>r.price)):null;
     const imageUrl=modelImageUrl(f);
     const imageMarkup=imageUrl
@@ -325,7 +442,7 @@ function render(){
       : `<div class="photo-pending" role="img" aria-label="${escape(f)} 사진 확인 중">대표 사진 확인 중</div>`;
     const electric=rr[0].category==='전기차';
     const newLabel=latestFamilies.has(f)?'<span class="gallery-badge gallery-badge-new">NEW</span>':'';
-    const typeLabel=electric?'<span class="gallery-badge">전기</span>':'';
+    const typeLabel=lineup.modelTag(describe(f));
     const intro=`${escape(rr[0].category)} · ${rr.length}개 트림`;
     return `<article class="model" data-model-family="${escape(f)}">
       <div class="model-heading"><span class="model-mark">${f.startsWith('AMG ')?'Mercedes-AMG':f.startsWith('Maybach ')?'Mercedes-Maybach':'Mercedes-Benz'}</span>
@@ -351,7 +468,7 @@ function render(){
       fallback.textContent='대표 사진 확인 중';parent.replaceChildren(fallback);}
   }));
 }
-$('filters').innerHTML=cats.map(x=>`<button type="button" class="filter ${x===cat?'active':''}" data-cat="${x}">${x}</button>`).join('');$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;[...$('filters').children].forEach(c=>c.classList.toggle('active',c.dataset.cat===cat));render()});$('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});document.querySelectorAll('[data-find]').forEach(a=>a.addEventListener('click',()=>{cat='전체';query=a.dataset.find.toLowerCase();$('search').value=a.dataset.find;[...$('filters').children].forEach(c=>c.classList.toggle('active',c.dataset.cat==='전체'));render()}));const dlg=$('modelDialog');function openModel(f){const rr=groupRows(f);$('dialogTitle').textContent=f;$('dialogColorsLink').href='colors.html?model='+encodeURIComponent(f);const imageUrl=modelImageUrl(f);$('dialogImage').hidden=!imageUrl;if(imageUrl){$('dialogImage').src=imageUrl;$('dialogImage').alt=f+' 해당 모델의 차량 대표 사진'}else{$('dialogImage').removeAttribute('src');$('dialogImage').alt=f+' 차량 이미지 확인 중'}$('dialogTable').innerHTML='<table class="price-table"><thead><tr><th>트림</th><th>연식</th><th>공식 판매가격</th></tr></thead><tbody>'+rr.map(r=>`<tr><td>${escape(r.trim)}</td><td>${escape(r.year)}</td><td>${won(r.price)}</td></tr>`).join('')+'</tbody></table><p class="dialog-note">'+escape(text('dialog_price_note'))+'</p><p class="dialog-note">가격 출처: '+escape([...new Set(rr.map(r=>r.source))].join(', '))+'</p>';dlg.showModal();window.VehicleShareUI?.decorateDialog(f,rr)}$('closeDialog').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('filters').innerHTML=pickers();$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;query=$('search').value='';[...$('filters').children].forEach(c=>c.classList.toggle('active',c.dataset.cat===cat));render()});$('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});document.querySelectorAll('[data-find]').forEach(a=>a.addEventListener('click',()=>{cat='전체';query=a.dataset.find.toLowerCase();$('search').value=a.dataset.find;[...$('filters').children].forEach(c=>c.classList.toggle('active',c.dataset.cat==='전체'));render()}));const dlg=$('modelDialog');function openModel(f){const rr=filteredRows(f);$('dialogTitle').textContent=f;$('dialogColorsLink').href='colors.html?model='+encodeURIComponent(f);const imageUrl=modelImageUrl(f);$('dialogImage').hidden=!imageUrl;if(imageUrl){$('dialogImage').src=imageUrl;$('dialogImage').alt=f+' 해당 모델의 차량 대표 사진'}else{$('dialogImage').removeAttribute('src');$('dialogImage').alt=f+' 차량 이미지 확인 중'}$('dialogTable').innerHTML='<table class="price-table"><thead><tr><th>트림</th><th>연식</th><th>공식 판매가격</th></tr></thead><tbody>'+rr.map(r=>`<tr><td>${escape(r.trim)}</td><td>${escape(r.year)}</td><td>${won(r.price)}</td></tr>`).join('')+'</tbody></table><p class="dialog-note">'+escape(text('dialog_price_note'))+'</p><p class="dialog-note">가격 출처: '+escape([...new Set(rr.map(r=>r.source))].join(', '))+'</p>';dlg.showModal();window.VehicleShareUI?.decorateDialog(f,rr)}$('closeDialog').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 // Save the true current view before leaving for the colour guide.
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href*="colors.html"]');
@@ -386,7 +503,7 @@ window.__ensureVehicleCatalog=()=>{
   const modelGrid=$('modelGrid'),filters=$('filters');
   const missingFilters=!filters.querySelector('[data-cat]');
   if(missingFilters){
-    filters.innerHTML=cats.map(x=>`<button type="button" class="filter ${x===cat?'active':''}" data-cat="${x}">${x}</button>`).join('');
+    filters.innerHTML=pickers();
   }
   const blankWithoutSearch=!query && cat==='전체' && !modelGrid.querySelector('[data-model-family]');
   if(blankWithoutSearch || missingFilters)render();
