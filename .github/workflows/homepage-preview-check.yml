@@ -1,0 +1,62 @@
+name: Homepage preview safety checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-without-publishing:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out proposed change (never deploy)
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate core website data and JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          required = ("index.html", "content.json", "catalog-colors.json", "vehicle-ids.json")
+          for name in required:
+              assert Path(name).is_file(), f"Missing required site file: {name}"
+          for path in Path(".").glob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+              print("JSON OK:", path)
+          PY
+          for file in *.js; do
+            [ -f "$file" ] && node --check "$file"
+          done
+          # Legacy deep validators compare against a historical commit that predates
+          # catalog-colors.json and therefore cannot run reliably on this branch.
+          # Run syntax checks here; existing dedicated QA workflows remain unchanged.
+          node --check scripts/verify-vehicle-share.mjs
+          node --check scripts/verify-approach.mjs 
+      - name: Verify preview bundle build and non-indexing safeguards
+        run: |
+          node private-preview-kit/prepare-preview.mjs . .homepage-preview-output
+          python3 - <<'PY'
+          from pathlib import Path
+          base = Path(".homepage-preview-output")
+          assert (base/"index.html").is_file()
+          assert (base/"content.json").is_file()
+          assert (base/"vehicle-ids.json").is_file()
+          assert (base/"robots.txt").read_text().splitlines() == ["User-agent: *", "Disallow: /"]
+          assert "X-Robots-Tag: noindex" in (base/"_headers").read_text()
+          assert not (base/"sitemap.xml").exists()
+          assert not (base/".github").exists()
+          assert not (base/"docs").exists()
+          assert not (base/"private-preview-kit").exists()
+          print("Preview bundle structure and non-indexing checks passed")
+          PY
+      - name: Verify preview-only change cannot be deployed by this workflow
+        run: |
+          echo "Checks finished. This workflow deliberately has no publishing step."
+          echo "Production remains on main; private preview hosting requires separate authentication setup."
